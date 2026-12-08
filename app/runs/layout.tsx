@@ -8,8 +8,9 @@ export default function RunsLayout({ children }: Props) {
       <p className="mb-6 rounded border p-3 text-sm">
         Sample data — these fictional runs are for demonstration.
       </p>
-
+      <span aria-label="Main" className="flex gap-6 p-4">
       {children}
+      </span>
     </section>
   );
 }

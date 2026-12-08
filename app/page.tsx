@@ -1,4 +1,4 @@
-import runs from "@/data/runs.mock.json";
+import { getRuns } from "@/lib/runs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,7 +6,8 @@ export const metadata: Metadata = {
   description: "See your total runs, wins, losses, and overall win rate.",
 };
 
-export default function Home() {
+export default async function Home() {
+  const runs = await getRuns()
   const totalRuns = runs.length;
 
   const wins = runs.filter(run => run.result === "win").length;

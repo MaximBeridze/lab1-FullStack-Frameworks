@@ -1,13 +1,24 @@
-import runs from "@/data/runs.mock.json";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getRuns } from "@/lib/runs";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const runs = await getRuns();
+  return runs.map((run) => ({
+    id: run.id,
+  }));
+}
+
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
+  const runs = await getRuns();
   const run = runs.find((run) => run.id === id);
 
   return {
@@ -18,7 +29,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function RunPage({ params }: Props) {
+  
   const { id } = await params;
+  const runs = await getRuns();
   const run = runs.find((run) => run.id === id);
 
   if (!run) {
